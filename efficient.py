@@ -1,4 +1,4 @@
-from resource import getrusage, RUSAGE_SELF
+import psutil
 import sys
 import time
 
@@ -19,12 +19,18 @@ def read_input(path):
     position = 0
     strings = []
     for _ in range(2): # for each of the two strings
-        current = lines[position]
+        base = lines[position]
+        current = base
         position += 1
+        steps = 0 # how many times the string was doubled
         while position < len(lines) and lines[position].isdigit(): # while we haven't reached end and current line contains digits 
             split = int(lines[position]) + 1 # split index is the number in the current line + 1
             current = current[:split] + current + current[split:] # insert current string into itself at the split index
             position += 1
+            steps += 1
+        # each step doubles the string, so final length must be 2^steps * original length
+        if len(current) != (2 ** steps) * len(base):
+            raise ValueError(f"generated string has length {len(current)}, expected {(2 ** steps) * len(base)}")
         strings.append(current)
     return strings[0], strings[1]
 
@@ -148,11 +154,11 @@ def efficient_alignment(x, y):
 
 # memory and time calculation
 def process_memory():
-    # using peak memory
-    memory_consumed = getrusage(RUSAGE_SELF).ru_maxrss
-    if sys.platform == "darwin":  # mac in bytes
-        memory_consumed = memory_consumed / 1024
-    return float(memory_consumed)
+    # memory used by this process in KB (function given in the project spec)
+    process = psutil.Process()
+    memory_info = process.memory_info()
+    memory_consumed = int(memory_info.rss / 1024)
+    return memory_consumed
 
 
 def time_wrapper(x, y):
@@ -170,7 +176,7 @@ def main():
     cost, aligned_x, aligned_y, time_taken = time_wrapper(x, y)
     memory_consumed = process_memory()  # measure memory
     with open(sys.argv[2], "w") as output:
-        output.write(f"{cost}\n{aligned_x}\n{aligned_y}\n{time_taken:.6f}\n{memory_consumed:.6f}\n")
+        output.write(f"{cost}\n{aligned_x}\n{aligned_y}\n{time_taken}\n{memory_consumed}\n")
 
 
 if __name__ == "__main__":
