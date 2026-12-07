@@ -1,4 +1,4 @@
-import psutil
+from resource import getrusage, RUSAGE_SELF
 import sys
 import time
 
@@ -89,11 +89,12 @@ def basic_alignment(x, y):
 
 # memory and time calculation
 def process_memory():
-    # memory used by this process in KB (function given in the project spec)
-    process = psutil.Process()
-    memory_info = process.memory_info()
-    memory_consumed = int(memory_info.rss / 1024)
-    return memory_consumed
+    # peak memory in KB using getrusage/ru_maxrss, as the spec's "Python gotcha" recommends
+    # (psutil rss can under-report). ru_maxrss is KB on Linux (grading OS) but bytes on macOS.
+    memory_consumed = getrusage(RUSAGE_SELF).ru_maxrss
+    if sys.platform == "darwin":
+        memory_consumed = memory_consumed / 1024
+    return float(memory_consumed)
 
 
 def time_wrapper(x, y):
