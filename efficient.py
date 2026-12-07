@@ -154,8 +154,6 @@ def efficient_alignment(x, y):
 
 # memory and time calculation
 def process_memory():
-    # peak memory in KB using getrusage/ru_maxrss, as the spec's "Python gotcha" recommends
-    # (psutil rss can under-report). ru_maxrss is KB on Linux (grading OS) but bytes on macOS.
     memory_consumed = getrusage(RUSAGE_SELF).ru_maxrss
     if sys.platform == "darwin":
         memory_consumed = memory_consumed / 1024
