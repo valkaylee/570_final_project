@@ -14,8 +14,8 @@ MISMATCH = ( # mismatch penalties for A, C, G, T
 def read_input(path):
     """build the two strings from the input file"""
     with open(path) as file: # open file
-        lines = [line.strip() for line in file if line.strip()] # remove whitsepace
-    #init
+        lines = [line.strip() for line in file if line.strip()] 
+
     position = 0
     strings = []
     for _ in range(2): # for each of the two strings
@@ -89,8 +89,6 @@ def basic_alignment(x, y):
 
 # memory and time calculation
 def process_memory():
-    # peak memory in KB using getrusage/ru_maxrss, as the spec's "Python gotcha" recommends
-    # (psutil rss can under-report). ru_maxrss is KB on Linux (grading OS) but bytes on macOS.
     memory_consumed = getrusage(RUSAGE_SELF).ru_maxrss
     if sys.platform == "darwin":
         memory_consumed = memory_consumed / 1024
