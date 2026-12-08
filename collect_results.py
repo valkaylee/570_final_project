@@ -2,7 +2,7 @@
 
 For each in<i>.txt it records the problem size (len(x) + len(y)) and the time and
 memory from the basic and efficient output files. It also warns if the two
-algorithms gave different costs. Run ./run_all.sh first (it calls this at the end).
+algorithms gave different costs. Run ./run_all.sh first.
 """
 import csv
 import os
