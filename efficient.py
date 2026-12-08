@@ -103,9 +103,9 @@ def last_row(x, y):
     return previous
 
 def efficient_alignment(x, y):
-    """Full DP table and traceback"""
+    """Divide and conquer: split x in half, find best split of y, recurse""" 
     m, n = len(x), len(y)
-    dp = []  
+    
 
     # empty strings 
     if m == 0: return n * GAP, "_" * n, y # y paired with gap
