@@ -19,18 +19,12 @@ def read_input(path):
     position = 0
     strings = []
     for _ in range(2): # for each of the two strings
-        base = lines[position]
-        current = base
+        current = lines[position]
         position += 1
-        steps = 0 # how many times the string was doubled
         while position < len(lines) and lines[position].isdigit(): # while we haven't reached end and current line contains digits 
             split = int(lines[position]) + 1 # split index is the number in the current line + 1
             current = current[:split] + current + current[split:] # insert current string into itself at the split index
             position += 1
-            steps += 1
-        # each step doubles the string, so final length must be 2^steps * original length
-        if len(current) != (2 ** steps) * len(base):
-            raise ValueError(f"generated string has length {len(current)}, expected {(2 ** steps) * len(base)}")
         strings.append(current)
     return strings[0], strings[1]
 
