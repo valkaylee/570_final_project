@@ -1,0 +1,51 @@
+
+===========================================================================
+BENCHMARK SUMMARY
+===========================================================================
+
+CORRECTNESS
+-----------
+Test pairs processed: 15/15
+Matching alignment costs: 15/15
+Mismatched alignment costs: 0
+
+PROBLEM SIZES
+-------------
+Smallest problem size: 16
+Largest problem size:  3,968
+
+LARGEST TEST CASE
+-----------------
+Test number: 15
+String 1 length (m): 1,984
+String 2 length (n): 1,984
+Total problem size:  3,968
+
+Basic runtime:     1,126.90 ms
+Efficient runtime: 1,626.31 ms
+
+Basic memory:     142,128.00 KB
+Efficient memory: 10,384.00 KB
+
+Memory savings:          92.69%
+Memory reduction factor: 13.69x
+Runtime ratio:           1.44x
+Runtime overhead:        44.32%
+
+OVERALL STATISTICS
+------------------
+Average basic runtime:     259.63 ms
+Average efficient runtime: 389.01 ms
+
+Average basic memory:     43,120.00 KB
+Average efficient memory: 10,185.60 KB
+
+Average memory savings: 45.80%
+Maximum memory savings: 92.69%
+Average runtime ratio:  1.48x
+
+OUTPUT DIRECTORY
+----------------
+/Users/pranavprabu/Desktop/CSCI_570_Final_Project/570_final_project/plot
+
+===========================================================================
